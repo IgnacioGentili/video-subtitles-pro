@@ -1,7 +1,23 @@
-node_modules
-dist
-.DS_Store
-.env
+# Dependencies
+node_modules/
+venv/
+__pycache__/
 
-# Ignore the output video from Git but not videos you import into src/.
-out
+# Output files
+out/
+output/
+*.mp4
+
+# System
+.DS_Store
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+
+# Remotion
+.remotion/

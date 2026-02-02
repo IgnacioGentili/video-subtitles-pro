@@ -1,54 +1,98 @@
-# Remotion video
+# Video Subtitles Pro
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Automatically add word-by-word animated subtitles to videos using AI transcription and Remotion.
 
-Welcome to your Remotion project!
+## How It Works
 
-## Commands
+1. **Transcribe** - Uses OpenAI Whisper to generate word-level timestamps
+2. **Render** - Remotion overlays animated subtitles on the video
+3. **Export** - Outputs a new video with burned-in subtitles
 
-**Install Dependencies**
+## Features
 
-```console
-npm i
+- Word-by-word subtitle animation (TikTok/Reels style)
+- AI-powered transcription with precise timing
+- Customizable fonts and styles
+- React-based video composition (Remotion)
+
+## Tech Stack
+
+| Component | Technology |
+|-----------|------------|
+| Video Rendering | Remotion (React) |
+| Transcription | OpenAI Whisper API |
+| Styling | Tailwind CSS |
+| Language | TypeScript |
+
+## Project Structure
+```
+video-subtitles-pro/
+├── src/
+│   ├── components/       # React components for subtitles
+│   ├── Root.tsx          # Main Remotion composition
+│   └── index.ts          # Entry point
+├── scripts/
+│   └── transcribe.py     # Whisper transcription script
+├── public/
+│   ├── video.mp4         # Input video (add your own)
+│   └── words.json        # Transcription output
+└── package.json
 ```
 
-**Start Preview**
+## Quick Start
 
-```console
+### Prerequisites
+
+- Node.js 18+
+- Python 3.9+
+- ffmpeg
+
+### Installation
+```bash
+# Clone the repo
+git clone https://github.com/IgnacioGentili/video-subtitles-pro.git
+cd video-subtitles-pro
+
+# Install Node dependencies
+npm install
+
+# Install Python dependencies (for transcription)
+cd scripts
+pip install openai
+```
+
+### Usage
+
+**1. Add your video**
+Place your video file as `public/video.mp4`
+
+**2. Transcribe (get word timestamps)**
+```bash
+cd scripts
+python transcribe.py
+```
+This generates `public/words.json` with word-level timestamps.
+
+**3. Preview**
+```bash
 npm run dev
 ```
+Opens Remotion Studio to preview the subtitled video.
 
-**Render video**
-
-```console
+**4. Render final video**
+```bash
 npx remotion render
 ```
+Outputs the final video to `out/` folder.
 
-**Upgrade Remotion**
+## Customization
 
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
+Edit `src/components/` to customize:
+- Font family and size
+- Animation style (fade, pop, highlight)
+- Subtitle position
+- Colors and shadows
 
 ## License
 
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+MIT
