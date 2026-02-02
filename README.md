@@ -2,9 +2,7 @@
 
 <div align="center">
 
-[![Watch Demo](https://cdn.loom.com/sessions/thumbnails/29a1c168217240198ea8be4fd0e57da8-full-play.gif)](https://www.loom.com/share/29a1c168217240198ea8be4fd0e57da8)
-
-*Click to watch demo*
+📹 **[Watch Demo](https://www.loom.com/share/29a1c168217240198ea8be4fd0e57da8)**
 
 </div>
 
